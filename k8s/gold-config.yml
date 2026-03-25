@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gold
+  labels:
+    app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: gold-c
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: configvol
+          mountPath: /usr/share/nginx
+      volumes:
+      - name: configvol
+        configMap:
+          name: spiderman
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gold-s
+spec:
+  selector:
+    app: gold-s
+  ports:
+    - port: 80
+      targetPort: 80

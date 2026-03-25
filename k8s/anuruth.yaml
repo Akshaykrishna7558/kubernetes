@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: annginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: annginx
+  template:
+    metadata:
+      labels:
+        app: annginx
+    spec:
+      containers:
+      - name: annginx
+        image: anuruthh/nginx-p1
+        ports:
+        - containerPort: 80
+      imagePullSecrets:
+      - name: my-registry-secret
